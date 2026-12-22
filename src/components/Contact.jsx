@@ -97,7 +97,7 @@ export default function Contact() {
               rel="noopener noreferrer"
               className="btn btn-primary contact-wa-btn"
             >
-              <i className="fa-brands fa-whatsapp"></i> Message on WhatsApp
+              <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> Message on WhatsApp
             </a>
           </div>
 

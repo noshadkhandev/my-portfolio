@@ -19,6 +19,7 @@ import BackgroundBlobs from './components/BackgroundBlobs';
 export default function App() {
   return (
     <>
+      <a href="#top" className="skip-link">Skip to main content</a>
       <ScrollProgress />
       <CustomCursor />
       <BackgroundBlobs />

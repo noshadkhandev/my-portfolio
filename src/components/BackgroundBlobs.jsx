@@ -7,8 +7,11 @@ export default function BackgroundBlobs() {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (motionQuery.matches) return;
+
     const ctx = canvas.getContext('2d');
-    let animationFrameId;
+    let animationFrameId = null;
     let particlesArray = [];
 
     const resizeCanvas = () => {
@@ -51,6 +54,10 @@ export default function BackgroundBlobs() {
     };
 
     const animate = () => {
+      if (document.hidden) {
+        animationFrameId = null;
+        return;
+      }
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       for (let i = 0; i < particlesArray.length; i++) {
         particlesArray[i].update();
@@ -59,14 +66,39 @@ export default function BackgroundBlobs() {
       animationFrameId = requestAnimationFrame(animate);
     };
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      } else if (animationFrameId === null && !motionQuery.matches) {
+        animate();
+      }
+    };
+
+    const handleMotionChange = (e) => {
+      if (e.matches && animationFrameId !== null) {
+        cancelAnimationFrame(animationFrameId);
+        animationFrameId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      } else if (!e.matches && !document.hidden && animationFrameId === null) {
+        animate();
+      }
+    };
+
     resizeCanvas();
-    animate();
+    if (!document.hidden) animate();
 
     window.addEventListener('resize', resizeCanvas, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    motionQuery.addEventListener('change', handleMotionChange);
 
     return () => {
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
       window.removeEventListener('resize', resizeCanvas);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      motionQuery.removeEventListener('change', handleMotionChange);
     };
   }, []);
 
