@@ -79,6 +79,7 @@ export default function Skills() {
         <div className="skills-grid">
           {/* Skills Column */}
           <div className="skills-col">
+            <h3 className="sr-only">Core Technologies</h3>
            
 
             <div className="skills-cards-grid">

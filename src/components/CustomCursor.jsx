@@ -3,6 +3,8 @@ import React, { useEffect, useRef, useState } from 'react';
 export default function CustomCursor() {
   const dotRef = useRef(null);
   const ringRef = useRef(null);
+  const visibleRef = useRef(false);
+  const pointerRef = useRef(false);
   const [isPointer, setIsPointer] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -13,7 +15,11 @@ export default function CustomCursor() {
     }
 
     const onMouseMove = (e) => {
-      setIsVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
+
       const { clientX: x, clientY: y } = e;
 
       if (dotRef.current) {
@@ -25,21 +31,27 @@ export default function CustomCursor() {
 
       // Check if hovering interactive element
       const target = e.target;
-      if (
+      const nextPointer = Boolean(
         target &&
-        (target.closest('a') ||
-          target.closest('button') ||
-          target.closest('input') ||
-          target.closest('textarea') ||
-          target.closest('[data-cursor="pointer"]'))
-      ) {
-        setIsPointer(true);
-      } else {
-        setIsPointer(false);
+          (target.closest('a') ||
+            target.closest('button') ||
+            target.closest('input') ||
+            target.closest('textarea') ||
+            target.closest('[data-cursor="pointer"]'))
+      );
+
+      if (nextPointer !== pointerRef.current) {
+        pointerRef.current = nextPointer;
+        setIsPointer(nextPointer);
       }
     };
 
-    const onMouseLeave = () => setIsVisible(false);
+    const onMouseLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setIsVisible(false);
+      }
+    };
 
     window.addEventListener('mousemove', onMouseMove, { passive: true });
     document.addEventListener('mouseleave', onMouseLeave);

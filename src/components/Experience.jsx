@@ -3,8 +3,8 @@ import React from 'react';
 const experienceData = [
   {
     date: '2025 — Present',
-    title: 'Frontend Developer',
-    desc: 'Building responsive websites and landing pages for startups and small businesses.',
+    title: 'Full-Stack Web Developer',
+    desc: 'Building responsive websites, full-stack web apps, and landing pages for startups and small businesses.',
   },
   {
     date: '2025 — 2026',

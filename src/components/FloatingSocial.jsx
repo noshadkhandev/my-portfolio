@@ -7,19 +7,22 @@ const floatLinks = [
     icon: 'fa-brands fa-whatsapp',
   },
   {
-    href: 'https://www.linkedin.com/in/nowshad-ahmad-451988420?utm_source=share_via&utm_content=profile&utm_medium=member_android',
+    href: 'https://www.linkedin.com/in/nowshad-ahmad-451988420/',
     label: 'LinkedIn',
     icon: 'fa-brands fa-linkedin-in',
+    me: true,
   },
   {
     href: 'https://github.com/noshadkhandev',
     label: 'GitHub',
     icon: 'fa-brands fa-github',
+    me: true,
   },
   {
     href: 'https://www.facebook.com/nowshad.ahmad.7355',
     label: 'Facebook',
     icon: 'fa-brands fa-facebook-f',
+    me: true,
   },
   {
     href: 'tel:+923315200501',
@@ -41,7 +44,13 @@ export default function FloatingSocial() {
           key={index}
           href={item.href}
           target={item.href.startsWith('http') ? '_blank' : undefined}
-          rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+          rel={
+            item.href.startsWith('http')
+              ? item.me
+                ? 'noopener noreferrer me'
+                : 'noopener noreferrer'
+              : undefined
+          }
           aria-label={item.label}
           data-cursor="pointer"
         >

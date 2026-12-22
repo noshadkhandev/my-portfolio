@@ -22,7 +22,10 @@ export default function Navbar() {
 
   // Handle sticky navbar and active section on scroll
   useEffect(() => {
-    const handleScroll = () => {
+    let rafId = null;
+
+    const updateNavOnScroll = () => {
+      rafId = null;
       setScrolled(window.scrollY > 50);
 
       const sectionElements = document.querySelectorAll('section[id]');
@@ -36,10 +39,19 @@ export default function Navbar() {
       setActiveSection(current);
     };
 
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    const handleScroll = () => {
+      if (rafId === null) {
+        rafId = requestAnimationFrame(updateNavOnScroll);
+      }
+    };
 
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    updateNavOnScroll();
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Update active indicator position
@@ -169,22 +181,22 @@ export default function Navbar() {
             onClick={closeMenu}
             style={{ width: '100%', justifyContent: 'center' }}
           >
-            <i className="fa-brands fa-whatsapp"></i> Let's Talk
+            <i className="fa-brands fa-whatsapp" aria-hidden="true"></i> Let's Talk
           </a>
         </div>
 
         <div className="mobile-socials">
           <a href="https://wa.me/923315200501" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
-            <i className="fa-brands fa-whatsapp"></i>
+            <i className="fa-brands fa-whatsapp" aria-hidden="true"></i>
           </a>
-          <a href="https://www.linkedin.com/in/nowshad-ahmad-451988420?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <i className="fa-brands fa-linkedin-in"></i>
+          <a href="https://www.linkedin.com/in/nowshad-ahmad-451988420/" target="_blank" rel="noopener noreferrer me" aria-label="LinkedIn">
+            <i className="fa-brands fa-linkedin-in" aria-hidden="true"></i>
           </a>
-          <a href="https://github.com/noshadkhandev" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <i className="fa-brands fa-github"></i>
+          <a href="https://github.com/noshadkhandev" target="_blank" rel="noopener noreferrer me" aria-label="GitHub">
+            <i className="fa-brands fa-github" aria-hidden="true"></i>
           </a>
-          <a href="https://www.facebook.com/nowshad.ahmad.7355" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-            <i className="fa-brands fa-facebook-f"></i>
+          <a href="https://www.facebook.com/nowshad.ahmad.7355" target="_blank" rel="noopener noreferrer me" aria-label="Facebook">
+            <i className="fa-brands fa-facebook-f" aria-hidden="true"></i>
           </a>
         </div>
       </div>

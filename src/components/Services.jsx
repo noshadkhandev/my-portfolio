@@ -3,8 +3,8 @@ import React from 'react';
 const servicesData = [
   {
     icon: 'fa-solid fa-laptop-code',
-    title: 'Frontend Development',
-    desc: 'Pixel-accurate, performant interfaces built with clean, semantic, maintainable code.',
+    title: 'Full-Stack Web Development',
+    desc: 'End-to-end websites and web applications built with React, Node.js, Express, MongoDB, and clean, maintainable code.',
   },
   {
     icon: 'fa-solid fa-mobile-screen-button',

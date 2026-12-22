@@ -46,16 +46,22 @@ export default function Hero() {
     
 
           <h1 className="hero-title">
-            <span className="hero-line">Hi, I'm</span>
+            <span className="hero-line">Hi, I'm</span>{' '}
             <span className="hero-line hero-name">Nowshad Ahmad</span>
+            <span className="sr-only"> — Full-Stack Web Developer</span>
           </h1>
 
-          <p className="hero-sub">Frontend Developer</p>
+          <p className="hero-sub">Full-Stack Web Developer</p>
 
-          <p className="hero-typing" aria-live="polite">
-            <span className="typing-prefix">I build&nbsp;</span>
-            <span className="typing-text">{displayText}</span>
-            <span className="typing-cursor">|</span>
+          <p className="hero-typing">
+            <span className="sr-only">
+              I build responsive websites, clean UI/UX, fast web apps, and pixel-perfect designs.
+            </span>
+            <span aria-hidden="true">
+              <span className="typing-prefix">I build&nbsp;</span>
+              <span className="typing-text">{displayText}</span>
+              <span className="typing-cursor">|</span>
+            </span>
           </p>
 
           <p className="hero-desc">
@@ -68,10 +74,10 @@ export default function Hero() {
               download="Nowshad_Ahmad_CV.pdf"
               className="btn btn-primary"
             >
-              <i className="fa-solid fa-download"></i> Download CV
+              <i className="fa-solid fa-download" aria-hidden="true"></i> Download CV
             </a>
             <a href="#contact" className="btn btn-outline">
-              <i className="fa-regular fa-paper-plane"></i> Hire Me
+              <i className="fa-regular fa-paper-plane" aria-hidden="true"></i> Hire Me
             </a>
           </div>
 
@@ -95,23 +101,30 @@ export default function Hero() {
           <div className="hero-blob-glow" aria-hidden="true"></div>
           <div className="hero-frame" id="heroFrame">
             <div className="hero-frame-border" aria-hidden="true"></div>
-            <img
-              src="/ChatGPT Image Jul 14, 2026, 07_43_58 PM.png"
-              alt="Nowshad Ahmad — Frontend Developer"
-              className="hero-img"
-              loading="eager"
-            />
-            <span className="hero-badge hero-badge-1" title="HTML5" aria-label="HTML5">
-              <i className="fa-brands fa-html5"></i>
+            <picture>
+              <source srcSet="/nowshad-ahmad-portrait.webp" type="image/webp" />
+              <img
+                src="/ChatGPT Image Jul 14, 2026, 07_43_58 PM.png"
+                alt="Nowshad Ahmad — Full-Stack Web Developer"
+                className="hero-img"
+                width={340}
+                height={425}
+                loading="eager"
+                fetchpriority="high"
+                decoding="async"
+              />
+            </picture>
+            <span className="hero-badge hero-badge-1" title="HTML5" role="img" aria-label="HTML5">
+              <i className="fa-brands fa-html5" aria-hidden="true"></i>
             </span>
-            <span className="hero-badge hero-badge-2" title="CSS3" aria-label="CSS3">
-              <i className="fa-brands fa-css3-alt"></i>
+            <span className="hero-badge hero-badge-2" title="CSS3" role="img" aria-label="CSS3">
+              <i className="fa-brands fa-css3-alt" aria-hidden="true"></i>
             </span>
-            <span className="hero-badge hero-badge-3" title="JavaScript" aria-label="JavaScript">
-              <i className="fa-brands fa-js"></i>
+            <span className="hero-badge hero-badge-3" title="JavaScript" role="img" aria-label="JavaScript">
+              <i className="fa-brands fa-js" aria-hidden="true"></i>
             </span>
-            <span className="hero-badge hero-badge-4" title="Git" aria-label="Git">
-              <i className="fa-brands fa-git-alt"></i>
+            <span className="hero-badge hero-badge-4" title="Git" role="img" aria-label="Git">
+              <i className="fa-brands fa-git-alt" aria-hidden="true"></i>
             </span>
           </div>
         </div>
